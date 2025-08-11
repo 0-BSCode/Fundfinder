@@ -241,6 +241,8 @@ contract Crowdfund {
         goalIsActive(_goalId)
         notOwner(goals[_goalId].owner)
     {
+        require(block.timestamp < goals[_goalId].deadline, "Goal deadline passed");
+
         goals[_goalId].currentAmount = goals[_goalId].currentAmount.add(
             msg.value
         );
